@@ -1,0 +1,120 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Non-Vacuous Weak H^1 Half-Boundary Partial-Data 3D Calderon Uniqueness (Bukhgeim-Uhlmann)
+  description: 'Standalone Lean 4 (v4.36.0) + Mathlib formalization of the Bukhgeim-Uhlmann (2002) half-boundary
+    partial-data 3D Calderon inverse conductivity uniqueness theorem directly from non-vacuous Hilbert
+    Sobolev weak H^1(Q_L) conormal Dirichlet-to-Neumann (DtN) pairings on the 3D cube Q_L = (-L/2, L/2]^3.
+    Measurements are restricted strictly to the three illuminated front faces Gamma_+ (test functions
+    vanish on all three back faces Gamma_-), with zero globally C^2 Dirichlet solver assumptions. The
+    four compared theorems prove: (1) unconditional Lax-Milgram weak H^1(Q_L) Dirichlet solvability; (2)
+    vanishing of the box Fourier transform of q_2 - q_1 on every illuminated cone ball B((R_c, -R_c, 0),
+    R_c/2) directly from front-half weak H^1 DtN equality via rotated CGO quasimodes; (3) global 3D conductivity
+    uniqueness gamma_1 = gamma_2 from front-half weak H^1 DtN data; and (4) an explicit non-constant smooth
+    conductivity witness on Q_3 satisfying every hypothesis together with unique weak H^1(Q_3) solvability
+    on the corner trace cornerSqTrace 3.'
+  authors:
+  - Skyler Niedzielski
+  license: Apache-2.0
+  responsible_maintainers:
+  - Skyler Niedzielski
+classification:
+  arxiv:
+  - math.AP
+  - math.FA
+  msc2020:
+  - 35R30
+  - 35J15
+  - 35J20
+sources:
+- title: Recovering a potential from partial Cauchy data
+  authors:
+  - Alexander L. Bukhgeim
+  - Gunther Uhlmann
+  type: paper
+  location: Communications in Partial Differential Equations 27 (2002), no. 3-4, 653-668; doi:10.1081/pde-120002868
+  relationship: formalizes
+  author_endorsement: n/a
+  note: Formalizes the 3D half-boundary partial-data Calderon uniqueness theorem on the cube Q_L directly
+    in the weak H^1(Q_L) conormal DtN formulation, recovering gamma_1 = gamma_2 from measurements tested
+    only against functions vanishing on the three back faces Gamma_-.
+- title: A global uniqueness theorem for an inverse boundary value problem
+  authors:
+  - John Sylvester
+  - Gunther Uhlmann
+  type: paper
+  location: Annals of Mathematics 125 (1987), no. 1, 153-169; doi:10.2307/1971291
+  relationship: extends
+  author_endorsement: n/a
+  note: Uses rotated 3D complex geometrical optics (CGO) solutions in Hilbert Sobolev space H^1(Q_L) to
+    reduce front-half weak DtN equality to vanishing of the Fourier transform of q_2 - q_1 on an open
+    frequency cone.
+completeness:
+  scope: complete
+  note: All four compared theorem proofs in Palomar/Solution.lean and all supporting theorems in NonVacuousPartialDataCalderon3D.lean
+    verify with zero sorry, zero native_decide, and strictly standard Lean axioms (propext, Classical.choice,
+    Quot.sound). Palomar/Challenge.lean contains four deliberate sorry placeholders checked against Palomar/Solution.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Opus
+    - Gemini
+    framework: Antigravity agentic Lean 4 workflow
+    tool_setup: Human-directed AI proof-engineering workflow using Lean 4.36.0 and Mathlib v4.36.0.
+    cost:
+      wall_time: not tracked
+      spend_usd: subscription-based
+      hardware: cloud Linux VM
+    prompting_notes: Constructed complex H^1(Q_L) spectral approximation and rotated forward/dual weak
+      H^1 CGO solutions via Lax-Milgram, proved Bukhgeim-Uhlmann illuminated-cone Fourier vanishing and
+      analytic continuation directly from front-half weak H^1 DtN pairings, and verified an explicit smooth
+      non-constant conductivity witness on Q_3.
+  spend_usd: subscription-based
+  notes: Directed and maintained by Skyler Niedzielski using AI coding agents. Every proof is checked
+    by the Lean 4 kernel using strictly standard axioms. Supporting files under MathlibExt/ include verbatim
+    Apache-2.0 helpers from facebookresearch/atlas-lean (see NOTICE and LICENSE.atlas).
+fidelity:
+  divergences: None between Palomar.Challenge and Palomar.Solution. Formulated on the 3D coordinate cube
+    Q_L = (-L/2, L/2]^3 directly in the Hilbert Sobolev space H^1(Q_L) with front-face weak conormal DtN
+    pairings (vanishing on all three back faces Gamma_-). Conductivities are C^2, uniformly elliptic,
+    and equal to 1 outside X subset closedBall 0 R with 2R < L.
+review:
+  status: self-assessed
+  reviewers:
+  - Skyler Niedzielski
+  notes: Verified from scratch under Lean 4.36.0 / Mathlib v4.36.0 with zero sorry, zero warnings, and
+    all audited declarations strictly within {propext, Classical.choice, Quot.sound}.
+alignment:
+  namespace: PartialDataCalderon3DChallenge
+  statements:
+  - source: Unconditional Lax-Milgram weak H^1(Q_L) Dirichlet solvability for continuous uniformly elliptic
+      isotropic conductivities
+    lean: PartialDataCalderon3DChallenge.exists_unique_weakIsoDirichletLift
+    module: Palomar.Solution
+    status: proved
+    note: Bridges H^1(Q_L) weak Dirichlet lifting to BoxSobolevH1DtN3D.weakAnisoDirichletLift.
+  - source: Bukhgeim-Uhlmann (2002) illuminated-cone Fourier vanishing directly from front-half weak H^1(Q_L)
+      DtN data
+    lean: PartialDataCalderon3DChallenge.nonvacuous_partial_data_fourier_cone_zero_3D
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to NonVacuousPartialDataCalderon3D.nonvacuous_partial_data_fourier_cone_zero_3D.
+  - source: Bukhgeim-Uhlmann (2002) global 3D conductivity uniqueness from front-half weak H^1(Q_L) DtN
+      data
+    lean: PartialDataCalderon3DChallenge.nonvacuous_partial_data_calderon_uniqueness_3D_H1
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to NonVacuousPartialDataCalderon3D.nonvacuous_partial_data_calderon_uniqueness_3D_H1.
+  - source: Explicit non-constant smooth conductivity witness and corner-trace weak H^1 solvability on
+      Q_3
+    lean: PartialDataCalderon3DChallenge.nonvacuous_partial_data_calderon_3D_witness
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to NonVacuousPartialDataCalderon3D.nonvacuous_partial_data_calderon_3D_witness.
+acknowledgements: Built on Lean 4 (v4.36.0) and Mathlib (v4.36.0); includes verbatim upstream Apache-2.0
+  helper modules from facebookresearch/atlas-lean (see NOTICE and LICENSE.atlas).
+related_formalizations: []

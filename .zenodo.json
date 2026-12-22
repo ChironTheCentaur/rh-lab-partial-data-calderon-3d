@@ -1,0 +1,20 @@
+{
+  "title": "Non-Vacuous Weak H^1 Half-Boundary Partial-Data 3D Calderon Uniqueness (Bukhgeim-Uhlmann) in Lean 4",
+  "upload_type": "software",
+  "description": "Standalone Lean 4 (v4.36.0) + Mathlib formalization of the Bukhgeim-Uhlmann (2002) half-boundary partial-data 3D Calderon uniqueness theorem directly from non-vacuous Hilbert Sobolev weak H^1(Q_L) front-face DtN pairings, eliminating all C^2 Dirichlet solver assumptions.",
+  "creators": [
+    {
+      "name": "Niedzielski, Skyler"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "Calderon problem",
+    "partial data",
+    "Bukhgeim-Uhlmann",
+    "inverse conductivity problem",
+    "complex geometrical optics"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "challenge_module": "Palomar.Challenge",
+  "solution_module": "Palomar.Solution",
+  "theorem_names": [
+    "PartialDataCalderon3DChallenge.exists_unique_weakIsoDirichletLift",
+    "PartialDataCalderon3DChallenge.nonvacuous_partial_data_fourier_cone_zero_3D",
+    "PartialDataCalderon3DChallenge.nonvacuous_partial_data_calderon_uniqueness_3D_H1",
+    "PartialDataCalderon3DChallenge.nonvacuous_partial_data_calderon_3D_witness"
+  ],
+  "definition_names": [
+    "PartialDataCalderon3DChallenge.mkR3",
+    "PartialDataCalderon3DChallenge.isoMat3",
+    "PartialDataCalderon3DChallenge.boxCoordEquiv",
+    "PartialDataCalderon3DChallenge.boxCube",
+    "PartialDataCalderon3DChallenge.boxPoint",
+    "PartialDataCalderon3DChallenge.boxSetND",
+    "PartialDataCalderon3DChallenge.gradVec",
+    "PartialDataCalderon3DChallenge.VanishesBoxBdryR",
+    "PartialDataCalderon3DChallenge.VanishesBackFaces3D",
+    "PartialDataCalderon3DChallenge.jet4",
+    "PartialDataCalderon3DChallenge.IsH1Jet",
+    "PartialDataCalderon3DChallenge.H1Box3",
+    "PartialDataCalderon3DChallenge.H10Box3",
+    "PartialDataCalderon3DChallenge.h1AnisoBilin",
+    "PartialDataCalderon3DChallenge.IsWeakH1IsoHarmonic",
+    "PartialDataCalderon3DChallenge.HasEqualWeakH1FrontFaceDtN",
+    "PartialDataCalderon3DChallenge.liouvillePotentialReal",
+    "PartialDataCalderon3DChallenge.boxFourier3D",
+    "PartialDataCalderon3DChallenge.cornerSqTrace"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

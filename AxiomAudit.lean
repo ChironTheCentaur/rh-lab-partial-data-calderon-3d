@@ -1,0 +1,20 @@
+/-!
+Copyright 2026 Skyler Niedzielski.
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+-/
+module
+
+public import Palomar.Solution
+public import PartialDataCalderon3D
+
+#print axioms PartialDataCalderon3DChallenge.exists_unique_weakIsoDirichletLift
+#print axioms PartialDataCalderon3DChallenge.nonvacuous_partial_data_fourier_cone_zero_3D
+#print axioms PartialDataCalderon3DChallenge.nonvacuous_partial_data_calderon_uniqueness_3D_H1
+#print axioms PartialDataCalderon3DChallenge.nonvacuous_partial_data_calderon_3D_witness
+#print axioms MathlibExt.Analysis.Scattering.NonVacuousPartialDataCalderon3D.specApprox3DC_package
+#print axioms MathlibExt.Analysis.Scattering.NonVacuousPartialDataCalderon3D.rotated_cgo_forward_exists_3D
+#print axioms MathlibExt.Analysis.Scattering.NonVacuousPartialDataCalderon3D.rotated_cgo_dual_exists_3D
+#print axioms MathlibExt.Analysis.Scattering.NonVacuousPartialDataCalderon3D.nonvacuous_partial_data_fourier_cone_zero_3D
+#print axioms MathlibExt.Analysis.Scattering.NonVacuousPartialDataCalderon3D.nonvacuous_partial_data_calderon_uniqueness_3D_H1
+#print axioms MathlibExt.Analysis.Scattering.NonVacuousPartialDataCalderon3D.nonvacuous_partial_data_calderon_3D_witness
+#print axioms MathlibExt.Analysis.Scattering.NonVacuousPartialDataCalderon3D.nonvacuous_partial_data_calderon_3D_capstone
